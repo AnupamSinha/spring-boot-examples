@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: authorization-server
+  # No datasource URL on purpose: Spring Boot starts an embedded in-memory H2 database
+  # and schema.sql creates the three Spring Authorization Server tables.
+server:
+  port: 9000
+authserver:
+  # Value of the "iss" claim. Resource servers validate tokens against it.
+  issuer: ${ISSUER:http://localhost:9000}
+  demo:
+    # DEMO ONLY: plaintext secrets used to seed the demo clients/users at startup.
+    # They are BCrypt-encoded before they are stored. Never ship these values.
+    client-secret: ${DEMO_CLIENT_SECRET:secret}
+    user-password: ${DEMO_USER_PASSWORD:password}
+logging:
+  level:
+    com.anupam.authserver: DEBUG

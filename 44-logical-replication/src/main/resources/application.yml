@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: spring-boot-logical-replication
+server:
+  port: 8080
+app:
+  replication:
+    # Which database serves reads and writes at start: SOURCE or TARGET.
+    initial-active: SOURCE
+    source:
+      url: jdbc:postgresql://localhost:5441/appdb
+      username: app_user
+      password: app_secret
+    target:
+      url: jdbc:postgresql://localhost:5442/appdb
+      username: app_user
+      password: app_secret
+    forward-slot: sub_migrate_slot
+    # Slot on the TARGET created by scripts/sql/09-reverse-subscription.sql. Blank refuses switching back.
+    reverse-slot: sub_rollback_slot
+    drain-timeout: 10s
+    catch-up-timeout: 60s
+    poll-interval: 500ms
+    verify-before-switch: true
+    write-max-wait: 5s
+    sequence-margin: 1000
+    sequence-schemas: public
+    tables: public.users,public.products,public.orders,public.order_items
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,cutover

@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: task-queue
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+server:
+  port: 8080
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+logging:
+  level:
+    com.anupam.taskqueue: INFO
+task-queue:
+  # redis  = tasks live in Redis (shared by all instances)
+  # memory = tasks live in this JVM only (no Redis needed, lost on exit)
+  broker: redis
+  # The hash tag keeps every key in one Redis Cluster slot (the Lua scripts touch several keys).
+  key-prefix: "{tq}"
+  workers-enabled: true
+  # Maximum tasks running at once in this instance.
+  concurrency: 8
+  # Sleep between claim attempts when every queue is empty.
+  poll-interval: 200ms
+  # A claimed task not acknowledged within this time goes back to its ready queue.
+  # Must be longer than your slowest handler.
+  visibility-timeout: 60s
+  promote-interval: 1s
+  reap-interval: 5s
+  # How long shutdown waits for running tasks before interrupting them.
+  shutdown-timeout: 30s
+  # How long an idempotency key suppresses duplicate enqueues.
+  idempotency-ttl: 24h
+  default-max-attempts: 3
+  retry:
+    base-delay: 1s
+    max-delay: 5m
+    # 0.2 = each delay is the exponential value minus a random 0-20%
+    jitter: 0.2

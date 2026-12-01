@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: duckdb-analytics
+server:
+  port: 8080
+duckdb:
+  # Empty = in-memory database (lost on shutdown). Set a path for a persistent DuckDB file,
+  # e.g. DUCKDB_PATH=./data/analytics.duckdb
+  path: ${DUCKDB_PATH:}
+  # Native worker threads per DuckDB instance. 0 = DuckDB default (number of CPU cores).
+  threads: 0
+  # Directory for the generated sample files (sales.parquet, sales.csv).
+  data-dir: ./data
+  # Fixed directory for Parquet exports. The API only ever writes and reads files inside it.
+  export-dir: ./data/exports
+  sample:
+    rows: 100000
+    max-rows: 5000000
+    generate-on-startup: true
+  cache:
+    # Delay between OLTP -> DuckDB cache refreshes (also the initial delay).
+    refresh-interval: PT15M
+logging:
+  level:
+    com.anupam.duckdb: INFO

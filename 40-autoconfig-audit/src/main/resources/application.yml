@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: autoconfig-audit
+  jmx:
+    # Off by default in Spring Boot. Switched on here only so that JmxAutoConfiguration
+    # visibly matches in the default profile and can be excluded in the "slim" profile.
+    enabled: true
+  mail:
+    # A host makes MailSenderAutoConfiguration create a JavaMailSender. No connection is
+    # opened at startup. Used only to give the "slim" profile something to exclude.
+    host: localhost
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,beans,conditions,startup,autoconfigaudit,beaninventory
+  health:
+    mail:
+      # The mail health indicator would open a connection to spring.mail.host.
+      enabled: false
+autoconfig-audit:
+  startup:
+    # How many of the slowest startup steps are logged once the application is ready.
+    top-n: 10
+  banner:
+    # Custom auto-configuration from this module (see AuditBannerAutoConfiguration).
+    enabled: true
+    message: "autoconfig-audit is running"
+logging:
+  level:
+    com.anupam.autoconfig: INFO

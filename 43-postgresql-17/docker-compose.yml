@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: pg17-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: pg17
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    volumes:
+      # Applied once, when the data directory is first initialised. Only these two files are
+      # mounted; the other files in sql/ are examples to run by hand (see README).
+      - ./sql/00-schema.sql:/docker-entrypoint-initdb.d/00-schema.sql:ro
+      - ./sql/01-sample-data.sql:/docker-entrypoint-initdb.d/01-sample-data.sql:ro
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pg17"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pg-data:

@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: global-rate-limiter
+  data:
+    redis:
+      # Local tier: the "POP" Redis that holds lease balances.
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+server:
+  port: 8080
+logging:
+  level:
+    com.anupam.globalratelimiter: DEBUG
+
+rate-limiter:
+  # redis  = lease balances in the local Redis, token bucket in the central Redis
+  # memory = everything in this JVM (no Redis needed, single process only)
+  store: redis
+  # Central tier: the Redis that owns the real token buckets.
+  central:
+    host: localhost
+    port: 6380
+    timeout: 100ms
+  # true: the Lua script reads the central Redis clock (TIME). false: pass this app's clock as ARGV[4].
+  use-server-clock: true
+  # Number of POPs sharing a limit. Only used by the LOCAL_SHARE fallback (rate / pop-count).
+  pop-count: 3
+  policies:
+    standard:
+      capacity: 20
+      rate-per-sec: 10
+      lease-size: 5
+      low-water: 2
+      lease-ttl: 2s
+      fail-mode: OPEN
+    login:
+      capacity: 5
+      rate-per-sec: 1
+      lease-size: 2
+      low-water: 1
+      lease-ttl: 2s
+      fail-mode: CLOSED
+    report:
+      capacity: 6
+      rate-per-sec: 3
+      lease-size: 3
+      low-water: 1
+      lease-ttl: 2s
+      fail-mode: LOCAL_SHARE

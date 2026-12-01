@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: jpa-vs-jooq
+  datasource:
+    # H2 in PostgreSQL mode. The random name gives every application context its own database.
+    url: jdbc:h2:mem:jpavsjooq-${random.uuid};MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+  sql:
+    init:
+      mode: always   # runs src/main/resources/schema.sql, the same file jOOQ code generation reads
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # the schema comes from schema.sql; Hibernate only checks the entities against it
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        # default_batch_fetch_size is deliberately NOT set globally, so the N+1 demo is visible.
+        # JpaPendingOrders.batchFetch() sets it per session instead.
+
+app:
+  demo-data:
+    enabled: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.jooq.Constants: WARN
+    # org.jooq.tools.LoggerListener: DEBUG   # print every jOOQ statement with bind values
+    # org.hibernate.SQL: DEBUG                # print every Hibernate statement

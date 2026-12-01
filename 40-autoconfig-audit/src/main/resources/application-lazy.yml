@@ -1,0 +1,6 @@
+# Activate with: mvn spring-boot:run -Dspring-boot.run.profiles=lazy
+# Singleton beans are created on first use instead of at startup. A failure in bean creation
+# then surfaces on first use (for example on the first request) instead of at startup.
+spring:
+  main:
+    lazy-initialization: true

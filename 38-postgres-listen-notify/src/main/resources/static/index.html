@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LISTEN/NOTIFY demo</title></head>
+<body>
+<h1>Notifications for <span id="user"></span></h1>
+<ul id="list"></ul>
+<script>
+  const user = new URLSearchParams(location.search).get('userId') || 'user-42';
+  document.getElementById('user').textContent = user;
+  const source = new EventSource('/api/notifications/stream?userId=' + encodeURIComponent(user));
+  source.addEventListener('notification', e => {
+    const n = JSON.parse(e.data);
+    const li = document.createElement('li');
+    li.textContent = '#' + n.id + ' ' + n.title + (n.body ? ' - ' + n.body : '');
+    document.getElementById('list').prepend(li);
+  });
+</script>
+</body>
+</html>

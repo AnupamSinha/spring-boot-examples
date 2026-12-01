@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: spring-boot-clickhouse-analytics
+  datasource:
+    # JDBC v2 driver: the protocol is part of the URL. Port 8123 is the HTTP interface.
+    url: jdbc:clickhouse:http://localhost:8123/analytics
+    driver-class-name: com.clickhouse.jdbc.ClickHouseDriver
+    username: analytics
+    password: analytics
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+analytics:
+  schema:
+    # Applies src/main/resources/clickhouse/schema.sql at startup (statements are idempotent).
+    auto-create: true
+  writer:
+    batch-size: 5000
+    max-buffered: 50000
+    flush-interval: 5s
+    tick: 250ms
+    # REJECT answers 503 when full; BLOCK waits up to block-timeout first.
+    backpressure: REJECT
+    block-timeout: 1s
+    max-batch-attempts: 5
+    retry-backoff-initial: 1s
+    retry-backoff-max: 30s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+server:
+  port: 8080

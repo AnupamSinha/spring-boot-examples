@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: spring-boot-postgresql-17
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pg17
+    username: postgres
+    password: secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+server:
+  port: 8080

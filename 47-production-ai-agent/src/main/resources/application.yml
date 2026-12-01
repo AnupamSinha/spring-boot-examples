@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: spring-boot-production-ai-agent
+  ai:
+    openai:
+      # Read from the environment. Never commit a key.
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.3
+          max-tokens: 1000
+    retry:
+      # The agent has its own retry with error classification (ResilientLlm).
+      # Turn off Spring AI's built-in retry so the two do not multiply.
+      max-attempts: 1
+  datasource:
+    url: jdbc:h2:mem:agentdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+agent:
+  max-iterations: 10
+  max-cost-per-request: 0.50      # USD
+  max-tokens-per-request: 50000
+  max-input-length: 10000
+  max-tool-output-chars: 4000
+  max-repeated-tool-calls: 1      # one identical repeat is allowed before intervention
+  tool-timeout: 10s
+  pricing:                         # USD per 1M tokens, set to your model's current price
+    input-per-million: 2.50
+    output-per-million: 10.00
+  memory:
+    max-messages: 50
+  approval:
+    ttl: 15m
+  retry:
+    max-attempts: 3                # total attempts, including the first
+    initial-backoff: 500ms
+    max-backoff: 8s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+server:
+  port: 8080

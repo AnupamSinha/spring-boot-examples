@@ -1,0 +1,24 @@
+spring:
+  ai:
+    # No provider is configured in tests: the OpenAI auto-configurations are off
+    # and a ScriptedChatModel bean stands in for the model.
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+
+agent:
+  max-iterations: 5
+  max-cost-per-request: 0.50
+  max-tokens-per-request: 50000
+  tool-timeout: 300ms
+  memory:
+    max-messages: 6
+  retry:
+    max-attempts: 3
+    initial-backoff: 100ms
+    max-backoff: 1s

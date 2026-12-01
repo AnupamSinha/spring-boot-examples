@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: spring-boot-webhook-delivery
+  datasource:
+    url: jdbc:postgresql://localhost:5432/webhookdb
+    username: postgres
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+webhook:
+  # Development only: allow http:// and loopback/private targets. Never enable in production.
+  allow-insecure-targets: false
+  batch-size: 50
+  lease-seconds: 120
+  max-concurrent-per-endpoint: 4
+  worker-threads: 16
+  worker:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+server:
+  port: 8080

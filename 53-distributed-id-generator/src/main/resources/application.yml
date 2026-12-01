@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: distributed-id-generator
+server:
+  port: 8080
+idgen:
+  # Snowflake machine (worker) ID, 0..1023. Must be unique per running instance.
+  machine-id: ${MACHINE_ID:1}
+  # Clock regressions up to this many ms are waited out; larger ones fail the request.
+  max-backward-ms: 5
+logging:
+  level:
+    com.anupam.idgen: DEBUG

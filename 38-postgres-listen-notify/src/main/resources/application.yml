@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: spring-boot-postgres-listen-notify
+  datasource:
+    url: jdbc:postgresql://localhost:5432/listennotify
+    username: postgres
+    password: secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # Pool for inserts and reads only. The LISTEN connection is opened separately.
+      maximum-pool-size: 10
+listen:
+  enabled: true
+  channel: notifications_channel
+  poll-timeout: 1s
+  backoff-initial: 500ms
+  backoff-max: 30s
+  recent-capacity: 1000
+server:
+  port: 8080

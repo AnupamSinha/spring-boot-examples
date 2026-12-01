@@ -1,0 +1,12 @@
+# Activate with: mvn spring-boot:run -Dspring-boot.run.profiles=slim
+# Excludes auto-configurations this application does not use.
+spring:
+  jmx:
+    # Must be switched off together with the JmxAutoConfiguration exclusion. The default profile
+    # enables JMX; if it stayed on here, the actuator's JMX endpoint support would still look
+    # for an MBeanServer bean and the application would fail to start.
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+      - org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration

@@ -1,0 +1,67 @@
+# Two PostgreSQL servers for the migration lab.
+#   source: PostgreSQL 14 (the post migrates 14 -> 17), wal_level=logical, seeded with the lab schema (host port 5441)
+#   target: PostgreSQL 17, empty database; scripts/02-create-target-schema.sh loads the schema (host port 5442)
+# Both images are the official Docker Hub "postgres" image, tags 14 and 17.
+services:
+  source:
+    image: postgres:14
+    container_name: lr-source
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_slot_wal_keep_size=2GB
+    ports:
+      - "5441:5432"
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    volumes:
+      # Applied once, in file-name order, when the data directory is first initialised.
+      - ./docker/source-init:/docker-entrypoint-initdb.d:ro
+      - source-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  target:
+    image: postgres:17
+    container_name: lr-target
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_logical_replication_workers=8
+      - -c
+      - max_sync_workers_per_subscription=2
+    ports:
+      - "5442:5432"
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - ./docker/target-init:/docker-entrypoint-initdb.d:ro
+      - target-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  source-data:
+  target-data:
