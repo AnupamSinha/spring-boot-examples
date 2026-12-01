@@ -2,7 +2,7 @@
 
 A collection of production-ready Spring Boot examples covering fundamentals, AI, architecture, data, security, DevOps, and system design.
 
-**Blog**: [anupamsinha.github.io](https://anupamsinha.github.io)
+**Blog**: [medium](https://medium.com/@hianupamsinha)
 
 ---
 
