@@ -1,0 +1,15 @@
+# Test profile: no provider is active, so no API key is needed.
+# The tests supply a scripted ChatModel and a fake EmbeddingModel as beans.
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+supportbot:
+  ingest-on-startup: false

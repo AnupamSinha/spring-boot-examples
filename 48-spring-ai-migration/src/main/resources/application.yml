@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: spring-ai-migration
+  ai:
+    # 1.0 GA: provider selection is driven by spring.ai.model.*.
+    # The old per-provider spring.ai.openai.chat.enabled style flags no longer exist.
+    # Use "none" to switch a model type off.
+    model:
+      chat: openai
+      embedding: openai
+    openai:
+      # The key is read from the environment. Never put it in this file.
+      # An empty default makes the application fail at startup with a clear message when the
+      # variable is missing. Without the default, Boot passes the literal text ${OPENAI_API_KEY}
+      # to the provider as if it were the key.
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        # 1.0 GA: chat settings live under "options". A leftover spring.ai.openai.chat.model
+        # key is not bound by anything and the provider default (gpt-4o-mini) applies silently.
+        options:
+          model: gpt-4o-mini
+          temperature: 0.2
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+supportbot:
+  memory:
+    max-messages: 20
+  rag:
+    top-k: 4
+    similarity-threshold: 0.0
+  ingest-on-startup: true
+  policy-location: classpath:policies/*.txt

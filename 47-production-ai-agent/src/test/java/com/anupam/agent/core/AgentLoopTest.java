@@ -125,9 +125,9 @@ class AgentLoopTest extends AgentIntegrationTest {
 
     @Test
     void budgetAccumulatesAcrossIterationsOfOneRequest() {
-        // Two calls of $0.30 each. The first tool runs, the second call crosses $0.50.
-        model.then(toolCall("c1", "lookupOrder", "{\"orderId\":\"48213\"}", 120_000, 0))
-                .then(toolCall("c2", "lookupOrder", "{\"orderId\":\"48214\"}", 120_000, 0));
+        // Two calls of 30,000 tokens each. The first tool runs, the second call crosses the 50,000 token limit.
+        model.then(toolCall("c1", "lookupOrder", "{\"orderId\":\"48213\"}", 30_000, 0))
+                .then(toolCall("c2", "lookupOrder", "{\"orderId\":\"48214\"}", 30_000, 0));
 
         AgentResponse response = chat("alice", "Check my orders");
 

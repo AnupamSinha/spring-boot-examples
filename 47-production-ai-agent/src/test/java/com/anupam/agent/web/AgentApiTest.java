@@ -30,7 +30,7 @@ class AgentApiTest extends AgentIntegrationTest {
     @Autowired
     private ObjectMapper json;
 
-    private MvcResult chat(String user, String body) throws Exception {
+    private MvcResult postChat(String user, String body) throws Exception {
         return mvc.perform(post("/api/agent/chat").header("X-User-Id", user)
                 .contentType(MediaType.APPLICATION_JSON).content(body)).andReturn();
     }
@@ -61,7 +61,7 @@ class AgentApiTest extends AgentIntegrationTest {
     @Test
     void approvalFlowReturns202ThenResumesWith200() throws Exception {
         model.then(toolCall("c1", "cancelOrder", "{\"orderId\":\"48214\"}"));
-        MvcResult paused = chat("alice", "{\"message\":\"Cancel 48214\"}");
+        MvcResult paused = postChat("alice", "{\"message\":\"Cancel 48214\"}");
         assertThat(paused.getResponse().getStatus()).isEqualTo(202);
         JsonNode body = json.readTree(paused.getResponse().getContentAsString());
         String actionId = body.get("pendingApproval").get("actionId").asText();
@@ -84,7 +84,7 @@ class AgentApiTest extends AgentIntegrationTest {
     void costLimitReturns429() throws Exception {
         model.then(toolCall("c1", "lookupOrder", "{\"orderId\":\"48213\"}", 400_000, 0));
 
-        assertThat(chat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(429);
+        assertThat(postChat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(429);
     }
 
     @Test
@@ -93,7 +93,7 @@ class AgentApiTest extends AgentIntegrationTest {
             model.then(toolCall("c" + i, "lookupOrder", "{\"orderId\":\"" + i + "\"}"));
         }
 
-        assertThat(chat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(504);
+        assertThat(postChat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(504);
     }
 
     @Test
@@ -102,7 +102,7 @@ class AgentApiTest extends AgentIntegrationTest {
             model.then(toolCall("c" + i, "lookupOrder", "{\"orderId\":\"48213\"}"));
         }
 
-        assertThat(chat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(508);
+        assertThat(postChat("alice", "{\"message\":\"hi\"}").getResponse().getStatus()).isEqualTo(508);
     }
 
     @Test
@@ -174,7 +174,7 @@ class AgentApiTest extends AgentIntegrationTest {
     @Test
     void metricsAreExposedInPrometheusFormat() throws Exception {
         model.then(text("hello"));
-        chat("alice", "{\"message\":\"hi\"}");
+        postChat("alice", "{\"message\":\"hi\"}");
 
         String scrape = mvc.perform(get("/actuator/prometheus")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();

@@ -1,0 +1,16 @@
+services:
+  ollama:
+    image: ollama/ollama:latest   # pin a specific version tag for anything beyond a demo
+    container_name: ollama-local-llm
+    ports:
+      - "127.0.0.1:11434:11434"   # Ollama has no authentication, keep it on localhost
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+    # CPU only. For GPU access follow the Ollama Docker documentation for your platform.
+    #
+    # After the container is up, pull the models once (they are stored in the ollama-data volume):
+    #   docker compose exec ollama ollama pull llama3.1:8b
+    #   docker compose exec ollama ollama pull nomic-embed-text
+volumes:
+  ollama-data:

@@ -1,0 +1,13 @@
+spring:
+  ai:
+    ollama:
+      # Nothing listens here. No test in the default run talks to a real Ollama.
+      base-url: http://localhost:1
+    retry:
+      max-attempts: 1
+
+llm:
+  startup-check:
+    mode: OFF
+  routing:
+    local-timeout: 2s

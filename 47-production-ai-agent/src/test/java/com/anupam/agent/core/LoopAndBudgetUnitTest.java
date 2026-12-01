@@ -49,13 +49,13 @@ class LoopAndBudgetUnitTest {
     @Test
     void budgetComputesCostFromPricesAndStopsAtEitherLimit() {
         AgentProperties.Pricing pricing = new AgentProperties.Pricing(2.50, 10.00);
-        RequestBudget budget = new RequestBudget(0.50, 50_000, pricing);
+        RequestBudget budget = new RequestBudget(0.45, 1_000_000, pricing);
 
         double cost = budget.record(100_000, 10_000);   // 0.25 + 0.10
 
         assertThat(cost).isCloseTo(0.35, org.assertj.core.data.Offset.offset(1e-9));
         assertThat(budget.exceeded()).isFalse();
-        budget.record(60_000, 0);                       // 0.15 more, 170,000 tokens total
+        budget.record(60_000, 0);                       // 0.15 more
         assertThat(budget.costUsd()).isCloseTo(0.50, org.assertj.core.data.Offset.offset(1e-9));
         assertThat(budget.exceeded()).isTrue();
     }

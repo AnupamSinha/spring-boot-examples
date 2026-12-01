@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: ollama-local-llm
+  ai:
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      chat:
+        model: ${LLM_CHAT_MODEL:llama3.1:8b}
+        options:
+          temperature: 0.3
+          # Maximum tokens generated per answer (Ollama option num_predict)
+          num-predict: 512
+          # Context window in tokens (Ollama option num_ctx). Prompt, history and answer share it.
+          num-ctx: 4096
+      embedding:
+        model: nomic-embed-text
+      # Models are never pulled automatically. Pull them yourself (see README), the startup check tells you what is missing.
+      init:
+        pull-model-strategy: never
+    retry:
+      # Spring AI's default retries 5xx responses up to 10 times with growing back-off, which would stall the
+      # hybrid router. Keep it short so a failing local model falls back quickly.
+      max-attempts: 2
+      backoff:
+        initial-interval: 500ms
+        max-interval: 2s
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 120s
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      # Demo setting. The details list model names, so restrict them when exposing the endpoint.
+      show-details: always
+
+llm:
+  # History kept per conversation, in estimated tokens. Budget + num-predict must stay below num-ctx.
+  memory:
+    token-budget: 3000
+  routing:
+    complexity-threshold: 5
+    local-timeout: 30s
+    cloud-fallback: true
+  # Optional OpenAI-compatible endpoint. Disabled by default. The API key comes from the environment.
+  cloud:
+    enabled: ${LLM_CLOUD_ENABLED:false}
+    base-url: ${LLM_CLOUD_BASE_URL:}
+    api-key: ${LLM_CLOUD_API_KEY:}
+    model: ${LLM_CLOUD_MODEL:}
+  # FAIL stops startup when Ollama or a model is missing. WARN logs and continues. OFF skips the check.
+  startup-check:
+    mode: ${LLM_STARTUP_CHECK:FAIL}
+  rag:
+    top-k: 4
+    similarity-threshold: 0.5
+    chunk-size: 300
+  # Model used for tool calling. It must have the "tools" capability in the Ollama library.
+  tools:
+    model: ${LLM_TOOLS_MODEL:llama3.1:8b}

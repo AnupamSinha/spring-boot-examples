@@ -14,6 +14,9 @@ import org.springframework.web.client.ResourceAccessException;
 /** Retry with backoff on transient LLM errors, and the fallback response. */
 class RetryAndFallbackTest extends AgentIntegrationTest {
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private io.micrometer.core.instrument.MeterRegistry meters;
+
     @Test
     void transientFailuresAreRetriedWithGrowingBackoffThenSucceed() {
         model.then(new TransientAiException("503 - overloaded"))
@@ -68,10 +71,12 @@ class RetryAndFallbackTest extends AgentIntegrationTest {
 
     @Test
     void retriesAreCountedInMetrics() {
+        double before = meters.counter("agent.llm.retries").count();
         model.then(new TransientAiException("503")).then(text("ok"));
 
         chat("alice", "Hello");
 
         assertThat(sleeper.delays()).hasSize(1);
+        assertThat(meters.counter("agent.llm.retries").count() - before).isEqualTo(1.0);
     }
 }

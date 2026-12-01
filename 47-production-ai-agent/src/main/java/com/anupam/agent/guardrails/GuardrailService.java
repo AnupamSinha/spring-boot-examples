@@ -34,7 +34,8 @@ public class GuardrailService {
     private static final Pattern CARD = Pattern.compile("\\b(?:\\d[ -]?){12,18}\\d\\b");
     private static final Pattern SSN = Pattern.compile("\\b\\d{3}-\\d{2}-\\d{4}\\b");
     private static final Pattern SECRET_ASSIGNMENT = Pattern.compile(
-            "\\b(password|passwd|api[_-]?key|secret|token)[\"']?\\s*[:=]\\s*(\"[^\"]*\"|'[^']*'|\\S+)", FLAGS);
+            "[\"']?\\b(password|passwd|api[_-]?key|secret|token)[\"']?\\s*[:=]\\s*(\"[^\"]*\"|'[^']*'|[^\\s,;]+)",
+            FLAGS);
     private static final Pattern API_KEY_LITERAL = Pattern.compile("\\bsk-[A-Za-z0-9_-]{20,}\\b");
     private static final Pattern EMAIL = Pattern.compile("\\b[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+\\b");
 

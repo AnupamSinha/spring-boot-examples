@@ -22,3 +22,8 @@ agent:
     max-attempts: 3
     initial-backoff: 100ms
     max-backoff: 1s
+management:
+  prometheus:
+    metrics:
+      export:
+        enabled: true
