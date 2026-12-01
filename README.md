@@ -45,6 +45,24 @@ A collection of production-ready Spring Boot examples covering fundamentals, AI,
 | 33 | [elasticsearch](./33-elasticsearch/) | Full-Text Search + Aggregations | [Elasticsearch](https://anupamsinha.github.io/posts/spring-boot-elasticsearch-full-text-search/) |
 | 34 | [kafka-streams](./34-kafka-streams/) | Real-Time Stream Processing | [Kafka Streams](https://anupamsinha.github.io/posts/spring-boot-kafka-streams-real-time/) |
 | 35 | [scheduling](./35-scheduling/) | @Scheduled + ShedLock Distributed Locks | [Scheduling](https://anupamsinha.github.io/posts/spring-boot-scheduling-distributed-locks/) |
+| 36 | [authorization-server](./36-authorization-server/) | Spring Authorization Server (OAuth2/OIDC IdP) | [Authorization Server](https://anupamsinha.github.io/posts/spring-authorization-server-build-own-idp/) |
+| 37 | [redis-streams](./37-redis-streams/) | Redis Streams Consumer Groups | [Redis Streams](https://anupamsinha.github.io/posts/spring-boot-redis-streams-kafka-alternative/) |
+| 38 | [postgres-listen-notify](./38-postgres-listen-notify/) | PostgreSQL LISTEN/NOTIFY + SSE | [LISTEN/NOTIFY](https://anupamsinha.github.io/posts/postgresql-listen-notify-real-time-java/) |
+| 39 | [virtual-threads-production](./39-virtual-threads-production/) | Virtual Threads Pinning + Pool Limits | [Virtual Threads in Production](https://anupamsinha.github.io/posts/java-virtual-threads-production-lessons/) |
+| 40 | [autoconfig-audit](./40-autoconfig-audit/) | Auditing Auto-Configuration and Startup | [Autoconfiguration Cost](https://anupamsinha.github.io/posts/spring-boot-autoconfiguration-cost-runtime/) |
+| 41 | [task-queue](./41-task-queue/) | Redis Distributed Task Queue | [Task Queue](https://anupamsinha.github.io/posts/distributed-task-queue-java/) |
+| 42 | [duckdb-analytics](./42-duckdb-analytics/) | Embedded DuckDB over Parquet/CSV | [DuckDB](https://anupamsinha.github.io/posts/java-duckdb-analytical-queries/) |
+| 43 | [postgresql-17](./43-postgresql-17/) | PostgreSQL 17: MERGE RETURNING, JSON_TABLE, COPY ON_ERROR | [PostgreSQL 17](https://anupamsinha.github.io/posts/postgresql17-features-java-developers/) |
+| 44 | [logical-replication](./44-logical-replication/) | Zero-Downtime Migration Lab | [Logical Replication](https://anupamsinha.github.io/posts/postgresql-logical-replication-zero-downtime/) |
+| 45 | [clickhouse-analytics](./45-clickhouse-analytics/) | ClickHouse Batched Ingest + Materialized Views | [ClickHouse](https://anupamsinha.github.io/posts/clickhouse-java-developers-analytics/) |
+| 46 | [jpa-vs-jooq](./46-jpa-vs-jooq/) | JPA vs jOOQ vs JdbcClient vs Spring Data JDBC | [Death of JPA?](https://anupamsinha.github.io/posts/death-of-jpa-orm-question/) |
+| 47 | [production-ai-agent](./47-production-ai-agent/) | Agent Loop with Budgets, Guardrails, Audit | [Production AI Agent](https://anupamsinha.github.io/posts/production-ai-agent-spring-boot/) |
+| 48 | [spring-ai-migration](./48-spring-ai-migration/) | Spring AI 1.0 GA Idioms | [Spring AI 1.0 Migration](https://anupamsinha.github.io/posts/spring-ai-1.0-ga-migration-guide/) |
+| 49 | [ollama-local-llm](./49-ollama-local-llm/) | Local LLMs with Ollama + Hybrid Router | [Ollama](https://anupamsinha.github.io/posts/running-llms-locally-ollama-spring-ai/) |
+| 53 | [distributed-id-generator](./53-distributed-id-generator/) | Snowflake + UUIDv7 IDs | [Distributed IDs](https://anupamsinha.github.io/posts/distributed-id-generator-snowflake-uuid/) |
+| 54 | [webhook-delivery](./54-webhook-delivery/) | Reliable Webhooks: SKIP LOCKED, HMAC, SSRF Guard | [Webhook Delivery](https://anupamsinha.github.io/posts/webhook-delivery-system-design/) |
+| 57 | [global-rate-limiter](./57-global-rate-limiter/) | Two-Tier Global Rate Limiter (Quota Leases) | [Global Rate Limiter](https://anupamsinha.github.io/posts/global-rate-limiter-edge-pops/) |
+| 58 | [boot-4-2-pin-audit](./58-boot-4-2-pin-audit/) | Spring Boot 4.2.0 Default Pinning | [Boot 4.2.0 Pinning](https://anupamsinha.github.io/posts/spring-boot-4-2-0-pinning-production/) |
 
 ---
 
@@ -52,7 +70,7 @@ A collection of production-ready Spring Boot examples covering fundamentals, AI,
 
 All projects use:
 - **Java 21**
-- **Spring Boot 3.5.0**
+- **Spring Boot 3.5.0** (except `58-boot-4-2-pin-audit`, which uses 4.2.0)
 - **Maven**
 
 Individual projects may add: PostgreSQL, Redis, Kafka, MongoDB, Keycloak, Grafana stack, etc. — each has its own `docker-compose.yml` where needed.
@@ -67,12 +85,12 @@ cd spring-boot-examples
 
 # Run any project
 cd 01-basics
-./mvnw spring-boot:run
+mvn spring-boot:run
 
 # Or with Docker dependencies
 cd 15-caching
 docker compose up -d
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
 ---
